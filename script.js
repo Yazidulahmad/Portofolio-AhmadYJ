@@ -1,18 +1,3 @@
-
-/* =========================================================
-   LOGIKA INTERAKTIF PORTOFOLIO — AHMAD YAZIDUL JIHAD
-   Berisi: data pengalaman, keahlian, sertifikasi, modal,
-   filter, mode terang/gelap, salin kontak, dan unduh PDF CV.
-   ========================================================= */
-
-// =============================================================
-// 1. HELPER KEAMANAN & UTILITAS UMUM
-// =============================================================
-
-/**
- * Mengamankan string sebelum dimasukkan ke dalam template HTML
- * agar terhindar dari kesalahan rendering maupun XSS.
- */
 function escapeHtml(value) {
     return String(value ?? '')
         .replace(/&/g, '&amp;')

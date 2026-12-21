@@ -1,4 +1,4 @@
-```javascript
+
 /* =========================================================
    LOGIKA INTERAKTIF PORTOFOLIO — AHMAD YAZIDUL JIHAD
    Berisi: data pengalaman, keahlian, sertifikasi, modal,

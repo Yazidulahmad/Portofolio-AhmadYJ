@@ -1,18 +1,14 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
-    <!-- Metadata Dasar & Pengaturan Responsif -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ahmad Yazidul Jihad — EV Battery Specialist</title>
     <meta name="description" content="Portofolio profesional Ahmad Yazidul Jihad — EV Battery Specialist dengan 4 tahun pengalaman di industri baterai kendaraan listrik dan manufaktur otomotif di Karawang, Jawa Barat.">
-
-    <!-- Tipografi Modern & Profesional (Google Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS CDN & Konfigurasi Tema -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
         tailwind.config = {
@@ -27,217 +23,56 @@
                 }
             }
         };
+        try {
+            if (localStorage.getItem('ayj-theme') === 'dark') document.documentElement.classList.add('dark');
+        } catch (e) {}
     </script>
-
-    <!-- jsPDF untuk Fitur Unduh CV (PDF 2 Halaman) -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-
-    <!-- Gaya Tambahan Minimalis, Stabil di Mobile & Desktop -->
-    <style>
-        :root {
-            --bg-page: #F8FAFC;
-            --bg-card: #FFFFFF;
-            --border-subtle: #E2E8F0;
-            --text-primary: #0F172A;
-            --text-secondary: #475569;
-        }
-
-        html.dark {
-            --bg-page: #0B1120;
-            --bg-card: #111827;
-            --border-subtle: #1E293B;
-            --text-primary: #F8FAFC;
-            --text-secondary: #94A3B8;
-        }
-
-        /* Hindari overflow-x: hidden pada html/body agar scroll & sticky aman di semua browser HP */
-        html, body {
-            background-color: var(--bg-page);
-            color: var(--text-primary);
-            font-family: 'Inter', system-ui, sans-serif;
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-        }
-
-        main {
-            overflow-x: clip;
-        }
-
-        h1, h2, h3, h4, .font-display {
-            font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-        }
-
-        /* Kartu bersih bergaya editorial eksekutif */
-        .clean-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
-        }
-
-        .clean-card:hover {
-            border-color: #94A3B8;
-            box-shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.14);
-        }
-
-        html.dark .clean-card:hover {
-            border-color: #334155;
-            box-shadow: 0 12px 30px -14px rgba(2, 6, 23, 0.65);
-        }
-
-        /* Semua bagian dijamin langsung terlihat (tanpa opacity: 0 yang rawan tertahan) */
-        .reveal {
-            opacity: 1;
-            transform: none;
-        }
-
-        /* Pengaman agar modal & menu mobile tetap tersembunyi bila CDN lambat dimuat */
-        #experienceModal.hidden,
-        #certPreviewModal.hidden,
-        #mobileMenu.hidden {
-            display: none;
-        }
-
-        /* Animasi lembut panel modal */
-        @keyframes modalFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(10px) scale(0.985);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
-        }
-
-        .modal-panel-animate {
-            animation: modalFadeIn 0.2s ease-out forwards;
-        }
-
-        /* Notifikasi toast */
-        @keyframes toastSlideUp {
-            from {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        .toast-enter {
-            animation: toastSlideUp 0.22s ease-out forwards;
-        }
-
-        /* Bar progres scroll tipis di bagian atas */
-        #scrollProgressBar {
-            width: 0%;
-            transition: width 0.08s linear;
-        }
-
-        /* Pembatas baris teks rapi */
-        .line-clamp-3 {
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        /* Gaya cetak rapi apabila pengguna menekan Ctrl+P */
-        @media print {
-            header, #mobileMenu, #toastContainer, #experienceModal, #certPreviewModal, .no-print {
-                display: none !important;
-            }
-            body, html {
-                background: #FFFFFF !important;
-                color: #0F172A !important;
-            }
-            .clean-card {
-                box-shadow: none !important;
-                border-color: #CBD5E1 !important;
-                break-inside: avoid;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script defer src="script.js"></script>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#0B1120] dark:text-slate-100 selection:bg-sky-200 selection:text-slate-900 dark:selection:bg-sky-900 dark:selection:text-white">
-
-    <!-- Indikator Progres Gulir Halus -->
     <div class="fixed top-0 left-0 right-0 z-[60] h-[2px] bg-transparent pointer-events-none">
         <div id="scrollProgressBar" class="h-full bg-sky-700 dark:bg-sky-400"></div>
     </div>
 
-    <!-- =========================================================
-         NAVIGASI UTAMA (STICKY HEADER)
-         ========================================================= -->
     <header class="sticky top-0 z-50 backdrop-blur-md bg-white/85 dark:bg-[#0B1120]/85 border-b border-slate-200/80 dark:border-slate-800/80">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex items-center justify-between h-16 gap-4">
-
-                <!-- Identitas / Monogram -->
                 <a href="#beranda" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:bg-sky-700 dark:group-hover:bg-sky-500 transition-colors">
-                        AY
-                    </div>
+                    <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-sky-600 text-white font-display font-bold text-sm flex items-center justify-center tracking-tight shadow-sm group-hover:bg-sky-700 dark:group-hover:bg-sky-500 transition-colors">AY</div>
                     <div class="leading-tight">
-                        <div class="font-display text-sm font-bold text-slate-900 dark:text-white tracking-tight">
-                            Ahmad Yazidul Jihad
-                        </div>
-                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">
-                            EV Battery Specialist
-                        </div>
+                        <div class="font-display text-sm font-bold text-slate-900 dark:text-white tracking-tight">Ahmad Yazidul Jihad</div>
+                        <div class="text-[11px] font-medium text-slate-500 dark:text-slate-400">EV Battery Specialist</div>
                     </div>
                 </a>
 
-                <!-- Menu Desktop -->
                 <nav class="hidden md:flex items-center gap-1" aria-label="Navigasi Utama">
-                    <a href="#beranda" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Beranda</a>
-                    <a href="#pengalaman" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Pengalaman</a>
-                    <a href="#keahlian" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Keahlian</a>
-                    <a href="#sertifikasi" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Sertifikasi</a>
-                    <a href="#pendidikan" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Pendidikan</a>
-                    <a href="#kontak" class="nav-link px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Kontak</a>
+                    <a href="#beranda" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Beranda</a>
+                    <a href="#pengalaman" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Pengalaman</a>
+                    <a href="#keahlian" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Keahlian</a>
+                    <a href="#sertifikasi" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Sertifikasi</a>
+                    <a href="#pendidikan" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Pendidikan</a>
+                    <a href="#kontak" class="px-3 py-2 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors">Kontak</a>
                 </nav>
 
-                <!-- Aksi Kanan (Tema & Unduh CV) -->
                 <div class="flex items-center gap-2 shrink-0">
-                    <!-- Tombol Mode Terang / Gelap -->
-                    <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Warna" title="Ganti mode terang atau gelap"
-                        class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
-                        <!-- Ikon Bulan (tampil di mode terang) -->
-                        <svg id="iconMoon" class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
-                        </svg>
-                        <!-- Ikon Matahari (tampil di mode gelap) -->
-                        <svg id="iconSun" class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
-                        </svg>
+                    <button id="themeToggleBtn" type="button" aria-label="Ganti Tema Warna" title="Ganti mode terang atau gelap" class="w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center justify-center transition-colors">
+                        <svg class="w-4 h-4 block dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                        <svg class="w-4 h-4 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     </button>
-
-                    <!-- Tombol Unduh CV (Desktop) -->
-                    <button id="downloadCvBtn" type="button"
-                        class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-sky-700 dark:hover:bg-sky-500 text-white text-xs font-semibold shadow-sm transition-colors">
-                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-                        </svg>
+                    <button id="downloadCvBtn" type="button" class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-sky-700 dark:hover:bg-sky-500 text-white text-xs font-semibold shadow-sm transition-colors">
+                        <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
                         <span>Unduh CV</span>
                     </button>
-
-                    <!-- Tombol Menu Mobile -->
-                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" aria-expanded="false"
-                        class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
-                        <svg id="menuIconOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/>
-                        </svg>
-                        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
+                    <button id="mobileMenuBtn" type="button" aria-label="Buka Menu" aria-expanded="false" class="md:hidden w-9 h-9 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 flex items-center justify-center transition-colors">
+                        <svg id="menuIconOpen" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+                        <svg id="menuIconClose" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
                     </button>
                 </div>
             </div>
         </div>
 
-        <!-- Drawer Menu Mobile -->
         <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B1120]">
             <div class="max-w-6xl mx-auto px-4 py-3 flex flex-col gap-1">
                 <a href="#beranda" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Beranda</a>
@@ -247,11 +82,8 @@
                 <a href="#pendidikan" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Pendidikan</a>
                 <a href="#kontak" class="mobile-nav-link px-3 py-2.5 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">Kontak</a>
                 <div class="pt-2 mt-1 border-t border-slate-100 dark:border-slate-800">
-                    <button id="downloadCvBtnMobile" type="button"
-                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-sm font-semibold">
-                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/>
-                        </svg>
+                    <button id="downloadCvBtnMobile" type="button" class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-600 text-white text-sm font-semibold">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V3"/></svg>
                         <span>Unduh CV (PDF)</span>
                     </button>
                 </div>
@@ -260,14 +92,9 @@
     </header>
 
     <main>
-        <!-- =========================================================
-             HERO SECTION — BERSIH, FORMAL & HANGAT
-             ========================================================= -->
         <section id="beranda" class="relative py-14 sm:py-20 lg:py-24">
             <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-
-                    <!-- Kolom Kiri: Profil Utama -->
                     <div class="lg:col-span-7 space-y-6">
                         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-sky-50 dark:bg-sky-950/60 border border-sky-200/80 dark:border-sky-800/70 text-xs font-semibold text-sky-800 dark:text-sky-300">
                             <span class="w-1.5 h-1.5 rounded-full bg-sky-700 dark:bg-sky-400"></span>
@@ -275,55 +102,96 @@
                         </div>
 
                         <div class="space-y-3">
-                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">
-                                Ahmad Yazidul Jihad
-                            </h1>
-                            <p class="text-lg sm:text-xl font-semibold text-sky-700 dark:text-sky-400">
-                                EV Battery Specialist
-                            </p>
+                            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12]">Ahmad Yazidul Jihad</h1>
+                            <p class="text-lg sm:text-xl font-semibold text-sky-700 dark:text-sky-400">EV Battery Specialist</p>
                         </div>
 
                         <p class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
                             Profesional manufaktur dengan <strong>4 tahun pengalaman solid</strong> di sektor produksi skala besar, khususnya pada industri baterai kendaraan listrik dan komponen otomotif. Terampil dalam mengoperasikan instrumen ukur presisi (CMM tingkat dasar, Micrometer, Taper Gauge, Torque Wrench, Hydrometer, Thermometer, dan ESD Tester), mengelola pelaporan kualitas secara <em>real-time</em> melalui sistem <strong>MES</strong>, serta berorientasi pada ketelitian, kepatuhan standar <strong>Kanban</strong>, dan pencegahan cacat produk untuk menjaga keandalan lini produksi.
                         </p>
 
-                        <!-- Tombol Aksi Utama -->
                         <div class="flex flex-wrap items-center gap-3 pt-1">
-                            <a href="#pengalaman"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-sky-700 dark:hover:bg-sky-500 text-white text-sm font-semibold shadow-sm transition-colors">
+                            <a href="#pengalaman" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 dark:bg-sky-600 hover:bg-sky-700 dark:hover:bg-sky-500 text-white text-sm font-semibold shadow-sm transition-colors">
                                 <span>Lihat Pengalaman Kerja</span>
-                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-                                </svg>
+                                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
                             </a>
-                            <a href="#kontak"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-colors">
-                                <span>Hubungi Saya</span>
-                            </a>
+                            <a href="#kontak" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold transition-colors">Hubungi Saya</a>
                         </div>
 
-                        <!-- Metadata Lokasi & Fokus Industri -->
                         <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 border-t border-slate-200/80 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400">
                             <span class="inline-flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-                                </svg>
+                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
                                 <span>Karawang, Jawa Barat, Indonesia</span>
                             </span>
                             <span class="inline-flex items-center gap-1.5">
-                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                </svg>
+                                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                 <span>Saat ini: PT BYD Auto Indonesia</span>
                             </span>
                         </div>
                     </div>
 
-                    <!-- Kolom Kanan: Kartu Ringkasan Profil Eksekutif -->
                     <div class="lg:col-span-5">
                         <div class="clean-card rounded-2xl p-6 sm:p-7 space-y-6">
                             <div class="flex items-start justify-between gap-4 pb-5 border-b border-slate-100 dark:border-slate-800">
                                 <div>
-                                    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">
-                                        Ring
+                                    <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Ringkasan Profil</p>
+                                    <h2 class="text-lg font-bold text-slate-900 dark:text-white mt-1">EV Battery Specialist</h2>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Otomotif, Baterai EV &amp; Manufaktur Presisi</p>
+                                </div>
+                                <div class="w-10 h-10 rounded-xl bg-sky-50 dark:bg-sky-950/60 border border-sky-200/70 dark:border-sky-800/60 text-sky-700 dark:text-sky-400 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-3.5">
+                                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-4">
+                                    <div class="font-mono text-2xl font-bold text-slate-900 dark:text-white">4+</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Tahun Pengalaman</div>
+                                </div>
+                                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-4">
+                                    <div class="font-mono text-2xl font-bold text-slate-900 dark:text-white">4</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Perusahaan Industri</div>
+                                </div>
+                                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-4">
+                                    <div class="font-mono text-2xl font-bold text-slate-900 dark:text-white">7+</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">Alat Ukur Presisi</div>
+                                </div>
+                                <div class="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 p-4">
+                                    <div class="font-mono text-2xl font-bold text-sky-700 dark:text-sky-400">MES</div>
+                                    <div class="text-xs text-slate-600 dark:text-slate-400 mt-1">&amp; Standar Kanban</div>
+                                </div>
+                            </div>
+
+                            <div class="space-y-2.5 pt-1">
+                                <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-500 dark:text-slate-400">Fokus Kompetensi Utama</p>
+                                <div class="flex flex-wrap gap-2">
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">CMM Tingkat Dasar</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Sistem MES</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Standar Kanban</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">ESD Tester</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200/70 dark:border-slate-700 text-[11px] font-medium text-slate-700 dark:text-slate-300">Operasional AI</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                                <a href="#keahlian" class="inline-flex items-center justify-between w-full text-xs font-semibold text-sky-700 dark:text-sky-400 hover:text-sky-800 dark:hover:text-sky-300 transition-colors">
+                                    <span>Telusuri daftar lengkap keahlian &amp; instrumen</span>
+                                    <span>→</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pengalaman" class="py-16 sm:py-24 border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/30">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                    <div class="space-y-2 max-w-xl">
+                        <p class="text-xs font-semibold uppercase tracking-widest text-sky-700 dark:text-sky-400">Rekam Jejak Karier</p>
+                        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Pengalaman Kerja</h2>
+                        <p class="text-sm sm:text-[15px] text-slate-600 dark:text-slate-400">Pengalaman nyata di lini produksi baterai kendaraan listrik, komponen otomotif, injection molding, dan industri keramik skala besar.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700/70 self-start md:self-auto" id="expFilters">
+                        <button type="button" data-filter="all" class="exp-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-900 te
